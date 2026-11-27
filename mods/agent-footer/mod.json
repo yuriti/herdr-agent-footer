@@ -1,0 +1,36 @@
+{
+  "place": "none",
+  "title": "Agent footer (Claude Code, Codex)",
+  "palette": [
+    {
+      "title": "Dictation: Apple (built into macOS)",
+      "command": "agent-footer.engine-apple",
+      "words": "voice dictation speech recognition engine apple"
+    },
+    {
+      "title": "Dictation: GigaAM (local, Russian)",
+      "command": "agent-footer.engine-gigaam",
+      "words": "voice dictation speech recognition engine gigaam sber russian"
+    },
+    {
+      "title": "Dictation: Whisper (local, many languages)",
+      "command": "agent-footer.engine-whisper",
+      "words": "voice dictation speech recognition engine whisper openai multilingual"
+    },
+    {
+      "title": "Dictation: Parakeet (local, English, Apple Silicon)",
+      "command": "agent-footer.engine-parakeet",
+      "words": "voice dictation speech recognition engine parakeet nvidia english"
+    },
+    {
+      "title": "Dictation: OpenAI (cloud, needs a key)",
+      "command": "agent-footer.engine-openai",
+      "words": "voice dictation speech recognition engine openai gpt-4o transcribe cloud"
+    },
+    {
+      "title": "Dictation: Deepgram (cloud, needs a key)",
+      "command": "agent-footer.engine-deepgram",
+      "words": "voice dictation speech recognition engine deepgram nova cloud"
+    }
+  ]
+}
