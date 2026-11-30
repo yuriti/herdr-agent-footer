@@ -11,7 +11,7 @@ A header at the bottom of each terminal pane, 32px high, always visible (`reveal
 - **Pane title** (12px, clickable, focuses the pane): the pane header from `pane.js` (program icon, agent name or terminal title, folder, status), then a 1px x 14px divider in `border`.
 - **Model** (`muted`): short name and effort, e.g. `Opus 4.7 · high` (from `claude-opus-4-7-…` / `gpt-5.x` ids), then a divider.
 - **Usage block** (grows, clickable, tooltip with the full numbers): `NN.Nk tokens` (`muted`), the context percentage (`≈` appended when the window is estimated; `—` without data), then one ring per plan limit: a 10px label (`5h`, `wk`, `$`) and a 12px ring, grey track `theme().input`, 2px arc clockwise from 12 o'clock in `accent`, `working` from 70% and `blocked` from 90%. The context number uses the same three colors.
-- **Right group**: on hover, the pane buttons (split, zoom, close); the engine button (20px high, 6px padding, 5px radius, `dim`, text = engine name, e.g. `Apple`) on hover while Codex/Claude dictation is possible; a progress word (`Starting…`, `Recording…`, `Recognizing…`); and the 24px mic button (15px `mic.svg`, 5px radius).
+- **Right group**: on hover, the pane buttons (split, zoom, close); the engine button (20px high, 6px padding, 5px radius, `dim`, text = engine name, e.g. `Apple`) on hover while Codex/Claude dictation is possible; a progress word (`Starting…`, `Recording…`, `Recognizing…`; when the microphone goes live and `Recording…` appears, the macOS `Ping` system sound plays once); and the 24px mic button (15px `mic.svg`, 5px radius).
 
 Narrow strips drop parts in this order (width in px at zoom 1): weekly ring below 720, tokens below 620, context below 520, 5h ring below 440, model below 340. The title and the mic stay.
 

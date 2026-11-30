@@ -484,7 +484,7 @@ private func record(in stateDirectory: URL) async throws {
     }
     do {
         try engine.start()
-        try Data().write(to: stateDirectory.appending(path: "ready"), options: .atomic)
+        try markReady(in: stateDirectory)
         // Long dictation: after 9 minutes stop like a normal release (the text stays).
         let deadline = ContinuousClock.now + .seconds(540)
         while !cancelled() && !fileManager.fileExists(atPath: stop) && ContinuousClock.now < deadline {
@@ -505,6 +505,15 @@ private func record(in stateDirectory: URL) async throws {
     }
 }
 
+// The microphone is live: write the ready marker and play a short system sound, so the user knows to start talking.
+private func markReady(in stateDirectory: URL) throws {
+    try Data().write(to: stateDirectory.appending(path: "ready"), options: .atomic)
+    let sound = Process()
+    sound.executableURL = URL(fileURLWithPath: "/usr/bin/afplay")
+    sound.arguments = ["/System/Library/Sounds/Ping.aiff"]
+    try? sound.run()
+}
+
 @MainActor
 private func recordPCM(engine: AVAudioEngine, microphone: AVAudioInputNode, format: AVAudioFormat, in stateDirectory: URL,
                        stop: String, cancelled: @escaping @Sendable () -> Bool) async throws {
@@ -516,7 +525,7 @@ private func recordPCM(engine: AVAudioEngine, microphone: AVAudioInputNode, form
         microphone.removeTap(onBus: 0)
     }
     try engine.start()
-    try Data().write(to: stateDirectory.appending(path: "ready"), options: .atomic)
+    try markReady(in: stateDirectory)
     try? Data("server".utf8).write(to: stateDirectory.appending(path: "engine.txt"), options: .atomic)
     let deadline = ContinuousClock.now + .seconds(540)
     while !cancelled() && !FileManager.default.fileExists(atPath: stop) && ContinuousClock.now < deadline {
